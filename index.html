@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DecodeLabs — Responsive Web Layout</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR (Popover API — No JS required) ===== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">&#9670;</span>
+        DecodeLabs
+      </a>
+
+      <!-- Desktop links -->
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#team">Team</a>
+        <a href="#contact" class="nav-cta">Contact Us</a>
+      </nav>
+
+      <!-- Hamburger trigger (Popover API — zero JS) -->
+      <button class="hamburger" popovertarget="mobile-nav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile popover menu -->
+  <div id="mobile-nav" popover class="mobile-nav">
+    <button class="close-btn" popovertarget="mobile-nav" popovertargetaction="hide" aria-label="Close menu">&#10005;</button>
+    <nav aria-label="Mobile navigation">
+      <a href="#home" popovertarget="mobile-nav" popovertargetaction="hide">Home</a>
+      <a href="#services" popovertarget="mobile-nav" popovertargetaction="hide">Services</a>
+      <a href="#work" popovertarget="mobile-nav" popovertargetaction="hide">Our Work</a>
+      <a href="#team" popovertarget="mobile-nav" popovertargetaction="hide">Team</a>
+      <a href="#contact" popovertarget="mobile-nav" popovertargetaction="hide">Contact Us</a>
+    </nav>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <p class="hero-eyebrow">DecodeLabs · Batch 2026</p>
+      <h1 class="hero-title">Design That Flows<br>Like <span class="accent">Water</span></h1>
+      <p class="hero-sub">Building responsive architectures from the content out. Every layout fluid, every breakpoint a bridge — not a fence.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">See Our Work</a>
+        <a href="#services" class="btn btn-ghost">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">480px</span>
+          <span class="stat-label">Mobile Core</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">768px</span>
+          <span class="stat-label">Tablet Bridge</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1024px</span>
+          <span class="stat-label">Desktop Full</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">62.7%</span>
+          <span class="stat-label">Mobile Traffic</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section" id="services">
+    <div class="container">
+      <p class="section-eyebrow">What We Build</p>
+      <h2 class="section-title">Core Capabilities</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3>Fluid Grid Systems</h3>
+          <p>CSS Grid with <code>repeat(auto-fit, minmax())</code> for layouts that reflow naturally at any viewport — no extra breakpoints needed.</p>
+          <span class="tag">CSS Grid</span>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3>Mobile-First CSS</h3>
+          <p>Base styles target mobile. Complexity is added with <code>min-width</code> media queries as screen space grows — the right direction.</p>
+          <span class="tag">Media Queries</span>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3>Fluid Typography</h3>
+          <p>Font sizes scale smoothly using <code>clamp(1rem, 2.5vw, 2rem)</code> — no jarring jumps, just a continuous reading experience.</p>
+          <span class="tag">clamp()</span>
+        </div>
+        <div class="card">
+          <div class="card-num">04</div>
+          <h3>Popover Navigation</h3>
+          <p>Mobile hamburger menu built with the HTML Popover API — fully accessible, zero JavaScript, and native browser support.</p>
+          <span class="tag">Popover API</span>
+        </div>
+        <div class="card">
+          <div class="card-num">05</div>
+          <h3>Flexbox Components</h3>
+          <p>Cards, navbars, and button groups use Flexbox for one-dimensional alignment. Grid handles the macro layout; Flex handles the micro.</p>
+          <span class="tag">Flexbox</span>
+        </div>
+        <div class="card">
+          <div class="card-num">06</div>
+          <h3>Accessible Touch Targets</h3>
+          <p>All interactive elements meet the 44×44px minimum target size for thumb-friendly tapping on mobile devices.</p>
+          <span class="tag">Accessibility</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUR WORK ===== -->
+  <section class="section section-alt" id="work">
+    <div class="container">
+      <p class="section-eyebrow">Portfolio</p>
+      <h2 class="section-title">Projects We've Shipped</h2>
+      <div class="work-grid">
+        <article class="work-card work-card--wide">
+          <div class="work-label">E-Commerce</div>
+          <h3>FluidShop</h3>
+          <p>A full product catalogue that transitions from a 4-column desktop grid to a single-column mobile layout with zero layout shift.</p>
+          <a href="#" class="work-link">View Project &rarr;</a>
+        </article>
+        <article class="work-card">
+          <div class="work-label">Portfolio</div>
+          <h3>Studio Reel</h3>
+          <p>A creative agency portfolio with fluid image masonry and CSS Grid area templates.</p>
+          <a href="#" class="work-link">View Project &rarr;</a>
+        </article>
+        <article class="work-card">
+          <div class="work-label">Dashboard</div>
+          <h3>DataFlow UI</h3>
+          <p>Analytics dashboard using CSS Grid sidebar + main content area with responsive chart containers.</p>
+          <a href="#" class="work-link">View Project &rarr;</a>
+        </article>
+        <article class="work-card">
+          <div class="work-label">Blog</div>
+          <h3>WriteSpace</h3>
+          <p>Long-form reading experience with fluid typography, optimised line length, and spacing at every breakpoint.</p>
+          <a href="#" class="work-link">View Project &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM ===== -->
+  <section class="section" id="team">
+    <div class="container">
+      <p class="section-eyebrow">The People</p>
+      <h2 class="section-title">Meet the Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar" style="background:#dbeafe;color:#1e40af;">AR</div>
+          <h4>Ayesha Rauf</h4>
+          <p>Frontend Lead</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar" style="background:#dcfce7;color:#166534;">ZK</div>
+          <h4>Zaid Khan</h4>
+          <p>UI Engineer</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar" style="background:#fef9c3;color:#854d0e;">SM</div>
+          <h4>Sara Malik</h4>
+          <p>CSS Architect</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar" style="background:#fce7f3;color:#9d174d;">OB</div>
+          <h4>Omar Baig</h4>
+          <p>Accessibility Lead</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section section-dark" id="contact">
+    <div class="container contact-inner">
+      <div class="contact-text">
+        <p class="section-eyebrow light">Get In Touch</p>
+        <h2 class="section-title light">Ready to build<br>something fluid?</h2>
+        <p class="contact-sub">We're always looking for talented interns and collaborators. Reach out and let's create together.</p>
+        <div class="contact-details">
+          <span>&#9993; decodelabs.tech@gmail.com</span>
+          <span>&#9742; +91 89330 06408</span>
+          <span>&#127758; www.decodelabs.tech</span>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <a href="mailto:decodelabs.tech@gmail.com" class="btn btn-white">Send a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">&#9670;</span>
+        DecodeLabs
+        <p>Batch 2026 · Frontend Development · Project 2</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Project</h5>
+          <a href="#home">Overview</a>
+          <a href="#services">Features</a>
+          <a href="#work">Portfolio</a>
+        </div>
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a>
+          <a href="https://css-tricks.com" target="_blank">CSS-Tricks</a>
+          <a href="https://caniuse.com" target="_blank">CanIUse.com</a>
+        </div>
+        <div class="footer-col">
+          <h5>Tech Used</h5>
+          <a href="#">HTML5 Semantic</a>
+          <a href="#">CSS Grid + Flex</a>
+          <a href="#">Popover API</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DecodeLabs. Project 2 — Responsive Web Layout. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,734 @@
+/* ============================================================
+   DecodeLabs — Project 2: Responsive Web Layout
+   style.css
+   Strategy: Mobile-First Base CSS → min-width breakpoints
+   ============================================================ */
+
+/* ---------- 1. CSS CUSTOM PROPERTIES ---------- */
+:root {
+  --clr-bg:        #f8fafc;
+  --clr-surface:   #ffffff;
+  --clr-dark:      #0f172a;
+  --clr-dark2:     #1e293b;
+  --clr-mid:       #475569;
+  --clr-muted:     #94a3b8;
+  --clr-border:    #e2e8f0;
+  --clr-accent:    #2563eb;
+  --clr-accent2:   #3b82f6;
+  --clr-accent-lt: #dbeafe;
+
+  /* Fluid typography using clamp() — PDF page 13 */
+  --fs-xs:   clamp(0.75rem,  1.5vw, 0.85rem);
+  --fs-sm:   clamp(0.875rem, 1.8vw, 1rem);
+  --fs-base: clamp(1rem,     2vw,   1.125rem);
+  --fs-md:   clamp(1.125rem, 2.5vw, 1.375rem);
+  --fs-lg:   clamp(1.5rem,   3.5vw, 2rem);
+  --fs-xl:   clamp(2rem,     5vw,   3rem);
+  --fs-2xl:  clamp(2.5rem,   6.5vw, 4rem);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10);
+
+  /* Spacing scale */
+  --sp-xs: 0.5rem;
+  --sp-sm: 1rem;
+  --sp-md: 1.5rem;
+  --sp-lg: 2.5rem;
+  --sp-xl: 4rem;
+}
+
+/* ---------- 2. RESET ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--clr-dark);
+  background: var(--clr-bg);
+}
+
+img { max-width: 100%; display: block; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--clr-accent-lt);
+  color: var(--clr-accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ---------- 3. UTILITY ---------- */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: var(--sp-sm);
+}
+
+/* ---------- 4. NAVBAR — Mobile Base ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding-inline: var(--sp-sm);
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+.brand {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--clr-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  color: var(--clr-accent);
+  font-size: 1.1em;
+}
+
+/* Desktop nav — hidden on mobile */
+.nav-links {
+  display: none;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: var(--fs-sm);
+  color: var(--clr-mid);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: color .2s, background .2s;
+  /* Accessible touch target: min 44px height */
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a:hover {
+  color: var(--clr-accent);
+  background: var(--clr-accent-lt);
+}
+
+.nav-cta {
+  background: var(--clr-accent) !important;
+  color: #fff !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 18px !important;
+}
+
+.nav-cta:hover {
+  background: #1d4ed8 !important;
+}
+
+/* Hamburger — visible on mobile (44×44px touch target) */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--clr-dark);
+  border-radius: 2px;
+  transition: transform .2s;
+}
+
+/* ---------- 5. POPOVER MOBILE NAV (No JS — PDF page 14) ---------- */
+#mobile-nav {
+  /* Popover default styles */
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 280px;
+  height: 100%;
+  max-height: 100%;
+  top: 0;
+  left: 0;
+  background: var(--clr-dark);
+  box-shadow: 4px 0 24px rgba(0,0,0,.25);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+/* Popover backdrop */
+#mobile-nav::backdrop {
+  background: rgba(0,0,0,.4);
+}
+
+#mobile-nav nav {
+  display: flex;
+  flex-direction: column;
+  padding: 5rem var(--sp-md) var(--sp-md);
+  gap: 4px;
+}
+
+#mobile-nav nav a {
+  display: block;
+  color: #cbd5e1;
+  font-size: var(--fs-md);
+  padding: 14px var(--sp-sm);
+  border-radius: var(--radius-sm);
+  min-height: 44px;
+  transition: background .2s, color .2s;
+}
+
+#mobile-nav nav a:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+
+.close-btn {
+  position: absolute;
+  top: var(--sp-sm);
+  right: var(--sp-sm);
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,.08);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 6. HERO — Mobile Base ---------- */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #1e40af 100%);
+  color: #fff;
+  padding: var(--sp-xl) 0;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: var(--sp-sm);
+}
+
+.hero-title {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: var(--sp-md);
+}
+
+.accent { color: #60a5fa; }
+
+.hero-sub {
+  font-size: var(--fs-base);
+  color: #94a3b8;
+  max-width: 540px;
+  margin-inline: auto;
+  margin-bottom: var(--sp-lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: var(--sp-xl);
+}
+
+/* ---------- 7. BUTTONS (44px touch target) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 28px;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  border: 2px solid transparent;
+  width: 100%;
+  max-width: 240px;
+}
+
+.btn-primary {
+  background: var(--clr-accent);
+  color: #fff;
+}
+
+.btn-primary:hover { background: #1d4ed8; }
+
+.btn-ghost {
+  background: transparent;
+  color: #e2e8f0;
+  border-color: rgba(255,255,255,.25);
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--clr-accent);
+  font-weight: 700;
+}
+
+.btn-white:hover { background: #f1f5f9; }
+
+/* ---------- 8. HERO STATS ---------- */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.stat {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-md);
+  padding: var(--sp-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-num {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: #60a5fa;
+}
+
+.stat-label {
+  font-size: var(--fs-xs);
+  color: #94a3b8;
+}
+
+/* ---------- 9. SECTIONS ---------- */
+.section {
+  padding: var(--sp-xl) 0;
+}
+
+.section-alt {
+  background: var(--clr-surface);
+}
+
+.section-dark {
+  background: var(--clr-dark2);
+  color: #fff;
+}
+
+.section-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: 8px;
+}
+
+.section-eyebrow.light { color: #60a5fa; }
+
+.section-title {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--sp-lg);
+  color: var(--clr-dark);
+}
+
+.section-title.light { color: #fff; }
+
+/* ---------- 10. CARDS GRID (CSS Grid + auto-fit) ---------- */
+.cards-grid {
+  display: grid;
+  /* Mobile: 1 col. auto-fit takes over at wider screens */
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-md) var(--sp-md) var(--sp-sm);
+  transition: box-shadow .25s, transform .25s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card-num {
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+  color: var(--clr-accent-lt);
+  line-height: 1;
+  margin-bottom: 12px;
+  /* Styled large number as background decoration */
+  letter-spacing: -0.03em;
+}
+
+.card h3 {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: var(--fs-sm);
+  color: var(--clr-mid);
+  line-height: 1.65;
+  margin-bottom: var(--sp-sm);
+}
+
+.tag {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 4px 12px;
+  background: var(--clr-accent-lt);
+  color: var(--clr-accent);
+  border-radius: 99px;
+}
+
+/* ---------- 11. WORK GRID ---------- */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.work-card {
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-md);
+  transition: box-shadow .25s;
+}
+
+.work-card:hover { box-shadow: var(--shadow-md); }
+
+.work-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-accent);
+  margin-bottom: 8px;
+}
+
+.work-card h3 {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.work-card p {
+  font-size: var(--fs-sm);
+  color: var(--clr-mid);
+  margin-bottom: var(--sp-sm);
+}
+
+.work-link {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--clr-accent);
+}
+
+.work-link:hover { text-decoration: underline; }
+
+/* ---------- 12. TEAM ---------- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.team-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-md);
+  text-align: center;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  margin-inline: auto;
+  margin-bottom: 12px;
+}
+
+.team-card h4 {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.team-card p {
+  font-size: var(--fs-xs);
+  color: var(--clr-muted);
+}
+
+/* ---------- 13. CONTACT ---------- */
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+  text-align: center;
+}
+
+.contact-sub {
+  font-size: var(--fs-base);
+  color: #94a3b8;
+  margin-bottom: var(--sp-md);
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  color: #cbd5e1;
+}
+
+.contact-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- 14. FOOTER ---------- */
+.footer {
+  background: var(--clr-dark);
+  color: #94a3b8;
+  padding: var(--sp-xl) 0 0;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-lg);
+  padding-bottom: var(--sp-lg);
+}
+
+.footer-brand .brand-icon {
+  font-size: 1.4em;
+  margin-right: 6px;
+}
+
+.footer-brand {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-brand p {
+  font-size: var(--fs-xs);
+  color: #64748b;
+  font-weight: 400;
+  margin-top: 6px;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-md);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col h5 {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #e2e8f0;
+  margin-bottom: 4px;
+}
+
+.footer-col a {
+  font-size: var(--fs-xs);
+  color: #64748b;
+  transition: color .2s;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.footer-col a:hover { color: #e2e8f0; }
+
+.footer-bottom {
+  border-top: 1px solid #1e293b;
+  padding: var(--sp-sm) 0;
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: #475569;
+}
+
+/* ============================================================
+   15. MEDIA QUERIES — Mobile-First (min-width)
+       "Breakpoints are Bridges, Not Fences" — PDF page 9
+   ============================================================ */
+
+/* --- Tablet: 480px --- */
+@media (min-width: 480px) {
+  .hero-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .btn {
+    width: auto;
+  }
+
+  .contact-details {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+/* --- Tablet: 640px --- */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--sp-md);
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .work-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .work-card--wide {
+    grid-column: 1 / -1;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .contact-inner {
+    text-align: left;
+  }
+
+  .contact-cta {
+    justify-content: flex-start;
+  }
+}
+
+/* --- Desktop: 768px (PDF breakpoint) --- */
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  .hero {
+    text-align: left;
+  }
+
+  .hero-sub {
+    margin-inline: 0;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(4, 1fr);
+    margin-inline: 0;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+
+  .contact-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* --- Desktop: 1024px (PDF breakpoint) --- */
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--sp-lg);
+  }
+
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .work-card--wide {
+    grid-column: 1 / 3;
+  }
+}
